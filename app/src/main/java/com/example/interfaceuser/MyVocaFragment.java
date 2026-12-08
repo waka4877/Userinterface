@@ -42,6 +42,24 @@ public class MyVocaFragment extends Fragment {
         root.findViewById(R.id.pasteBook).setOnClickListener(v -> openBook(null, "sentence"));
         root.findViewById(R.id.mergeBooks).setOnClickListener(v -> selectMergeBooks());
         list.setOnItemClickListener((parent, view, position, id) -> openBook(visibleBooks.get(position), "view"));
+        list.setOnItemLongClickListener(new android.widget.AdapterView.OnItemLongClickListener() {
+            @Override
+            public boolean onItemLongClick(android.widget.AdapterView<?> parent, View view, int position, long id) {
+                final VocabularyDbHelper.Wordbook book = visibleBooks.get(position);
+                new AlertDialog.Builder(requireContext())
+                        .setTitle("단어장 삭제")
+                        .setMessage("'" + book.name + "' 단어장과 안의 단어가 모두 삭제됩니다. 삭제할까요?")
+                        .setNegativeButton("취소", null)
+                        .setPositiveButton("삭제", new android.content.DialogInterface.OnClickListener() {
+                            @Override
+                            public void onClick(android.content.DialogInterface dialog, int which) {
+                                deleteBook(book);
+                            }
+                        })
+                        .show();
+                return true;
+            }
+        });
         search.addTextChangedListener(new TextWatcher() {
             public void beforeTextChanged(CharSequence s, int start, int count, int after) { }
             public void onTextChanged(CharSequence s, int start, int before, int count) { renderBooks(); }
@@ -132,6 +150,36 @@ public class MyVocaFragment extends Fragment {
             naming.show();
         }));
         dialog.show();
+    }
+
+    private void deleteBook(final VocabularyDbHelper.Wordbook book) {
+        final View current = root;
+        executor.execute(new Runnable() {
+            @Override
+            public void run() {
+                boolean ok;
+                try {
+                    ok = db.deleteWordbook(book.id);
+                } catch (RuntimeException e) {
+                    ok = false;
+                }
+                final boolean result = ok;
+                current.post(new Runnable() {
+                    @Override
+                    public void run() {
+                        if (!isAdded() || root != current) {
+                            return;
+                        }
+                        if (result) {
+                            Toast.makeText(requireContext(), "단어장을 삭제했습니다.", Toast.LENGTH_SHORT).show();
+                            loadBooks();
+                        } else {
+                            Toast.makeText(requireContext(), "삭제에 실패했습니다.", Toast.LENGTH_SHORT).show();
+                        }
+                    }
+                });
+            }
+        });
     }
 
     private void message(View current, String text) {

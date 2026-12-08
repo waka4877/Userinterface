@@ -11,7 +11,6 @@
         <EditText android:id="@+id/inputText" android:layout_width="match_parent" android:layout_height="200dp" android:layout_marginTop="20dp" android:padding="16dp" android:gravity="top|start" android:background="@drawable/card_soft" android:hint="일본어 글을 입력하세요" android:textColor="#172017" android:textColorHint="#535C4E" android:textSize="17sp" android:inputType="textMultiLine" />
         <Button android:id="@+id/splitButton" style="@style/PrimaryButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="20dp" android:text="단어 추출 및 선택" />
         <Button android:id="@+id/manualAddButton" style="@style/PlainButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:text="직접 단어 입력하기" />
-        <Button android:id="@+id/translateAddButton" style="@style/PlainButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:text="번역으로 단어 추가" />
         <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:visibility="gone">
             <CheckBox android:id="@+id/hideWords" android:layout_width="wrap_content" android:layout_height="wrap_content" />
             <CheckBox android:id="@+id/hideMeanings" android:layout_width="wrap_content" android:layout_height="wrap_content" />

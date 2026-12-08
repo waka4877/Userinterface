@@ -99,20 +99,12 @@ public class WordbookActivity extends Activity {
             hideMeanings = checked;
             renderWords();
         });
-        findViewById(R.id.manualAddButton).setOnClickListener(view -> showManualAdd());
-        findViewById(R.id.translateAddButton).setOnClickListener(new android.view.View.OnClickListener() {
-            @Override
-            public void onClick(android.view.View v) {
-                android.content.Intent intent = new android.content.Intent(WordbookActivity.this, TranslateWordActivity.class);
-                intent.putExtra("bookId", selectedWordbookId);
-                intent.putExtra("bookName", selectedWordbookName);
-                startActivity(intent);
-            }
-        });
+        findViewById(R.id.manualAddButton).setOnClickListener(view -> openTranslateScreen());
         findViewById(R.id.backToBooks).setOnClickListener(view -> finish());
         loadVocabulary();
         if (savedInstanceState == null && "manual".equals(getIntent().getStringExtra("mode"))) {
-            showManualAdd();
+            openTranslateScreen();
+            finish();
         }
 
         splitButton.setText("단어 추출 및 선택");
@@ -353,6 +345,13 @@ public class WordbookActivity extends Activity {
         resultText.setText(selectedWordbookId == -1
                 ? "단어장을 선택하지 않았습니다. 저장하면 새 단어장을 만듭니다."
                 : formatVocabulary(displayedWords));
+    }
+
+    private void openTranslateScreen() {
+        android.content.Intent intent = new android.content.Intent(this, TranslateWordActivity.class);
+        intent.putExtra("bookId", selectedWordbookId);
+        intent.putExtra("bookName", selectedWordbookName);
+        startActivity(intent);
     }
 
     // 수동 추가

@@ -282,4 +282,17 @@ public class VocabularyDbHelper extends SQLiteOpenHelper {
             return result;
         } finally { db.endTransaction(); }
     }
+    public boolean deleteWordbook(long id) {
+        android.database.sqlite.SQLiteDatabase db = getWritableDatabase();
+        String[] args = {String.valueOf(id)};
+        db.beginTransaction();
+        try {
+            db.delete("words", "wordbook_id = ?", args);
+            int count = db.delete("wordbooks", "id = ?", args);
+            db.setTransactionSuccessful();
+            return count == 1;
+        } finally {
+            db.endTransaction();
+        }
+    }
 }
