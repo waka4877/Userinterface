@@ -100,6 +100,15 @@ public class WordbookActivity extends Activity {
             renderWords();
         });
         findViewById(R.id.manualAddButton).setOnClickListener(view -> showManualAdd());
+        findViewById(R.id.translateAddButton).setOnClickListener(new android.view.View.OnClickListener() {
+            @Override
+            public void onClick(android.view.View v) {
+                android.content.Intent intent = new android.content.Intent(WordbookActivity.this, TranslateWordActivity.class);
+                intent.putExtra("bookId", selectedWordbookId);
+                intent.putExtra("bookName", selectedWordbookName);
+                startActivity(intent);
+            }
+        });
         findViewById(R.id.backToBooks).setOnClickListener(view -> finish());
         loadVocabulary();
         if (savedInstanceState == null && "manual".equals(getIntent().getStringExtra("mode"))) {

@@ -30,6 +30,7 @@
         <activity
             android:name=".ShareActivity"
             android:exported="false" />
+        <activity android:name=".TranslateWordActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
     </application>
 
 </manifest>

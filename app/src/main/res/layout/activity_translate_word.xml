@@ -1,0 +1,22 @@
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:fitsSystemWindows="true" android:fillViewport="true" android:background="#FFFFFF">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="24dp">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical">
+            <Button android:id="@+id/trBack" style="@style/PlainButton" android:layout_width="48dp" android:layout_height="48dp" android:text="‹" android:textSize="28sp" android:contentDescription="뒤로" />
+            <TextView style="@style/ScreenTitle" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:paddingStart="16dp" android:text="번역으로 단어 추가" />
+        </LinearLayout>
+        <TextView android:id="@+id/trBookText" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="24dp" android:text="저장 시 새 단어장 생성" android:textColor="#4F574B" android:textSize="14sp" />
+        <LinearLayout android:id="@+id/trKeyLayout" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:layout_marginTop="20dp">
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="DeepL API 키 (처음 한 번만 입력)" android:textColor="#4F574B" android:textSize="14sp" />
+            <EditText android:id="@+id/trKeyInput" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:padding="16dp" android:background="@drawable/card_soft" android:hint="DeepL API 키를 붙여넣으세요" android:textColor="#172017" android:textColorHint="#535C4E" android:textSize="15sp" android:inputType="text" android:singleLine="true" />
+            <Button android:id="@+id/trKeySave" style="@style/PlainButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="키 저장" />
+        </LinearLayout>
+        <Button android:id="@+id/trKeyChange" style="@style/PlainButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:text="DeepL 키 변경" android:visibility="gone" />
+        <TextView style="@style/ScreenTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="28dp" android:text="한국어 뜻을 입력하세요" android:textSize="20sp" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="번역 버튼을 누르면 일본어 단어가 자동으로 채워져요." android:textColor="#4F574B" android:textSize="14sp" />
+        <EditText android:id="@+id/trMeaning" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="20dp" android:padding="16dp" android:background="@drawable/card_soft" android:hint="한국어 뜻" android:textColor="#172017" android:textColorHint="#535C4E" android:textSize="17sp" android:inputType="text" android:singleLine="true" />
+        <Button android:id="@+id/trTranslate" style="@style/PrimaryButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:text="일본어로 번역" />
+        <EditText android:id="@+id/trWord" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="20dp" android:padding="16dp" android:background="@drawable/card_soft" android:hint="일본어 단어" android:textColor="#172017" android:textColorHint="#535C4E" android:textSize="17sp" android:inputType="text" android:singleLine="true" />
+        <Spinner android:id="@+id/trPos" android:layout_width="match_parent" android:layout_height="48dp" android:layout_marginTop="12dp" />
+        <Button android:id="@+id/trSave" style="@style/PlainButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="20dp" android:text="단어 저장" />
+    </LinearLayout>
+</ScrollView>
