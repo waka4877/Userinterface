@@ -32,6 +32,15 @@ public class TranslateWordActivity extends Activity {
     private SharedPreferences prefs;
     private long bookId = -1;
     private final String[] posValues = {"名詞", "動詞", "形容詞", "副詞", "その他"};
+    private static final String DEEPL_KEY = "6f660168-ba75-4038-9869-a40141d7e9f6:fx";
+
+    private String getKey() {
+        String saved = prefs.getString("api_key", "");
+        if (!saved.isEmpty()) {
+            return saved;
+        }
+        return DEEPL_KEY;
+    }
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -111,6 +120,11 @@ public class TranslateWordActivity extends Activity {
     }
 
     private void showKeyLayout() {
+        if (!DEEPL_KEY.isEmpty()) {
+            keyLayout.setVisibility(View.GONE);
+            btnKeyChange.setVisibility(View.GONE);
+            return;
+        }
         String key = prefs.getString("api_key", "");
         if (key.isEmpty()) {
             keyLayout.setVisibility(View.VISIBLE);
@@ -123,7 +137,7 @@ public class TranslateWordActivity extends Activity {
 
     private void translate() {
         final String meaning = etMeaning.getText().toString().trim();
-        final String key = prefs.getString("api_key", "");
+        final String key = getKey();
 
         if (key.isEmpty()) {
             Toast.makeText(this, "먼저 DeepL 키를 저장해주세요", Toast.LENGTH_SHORT).show();
